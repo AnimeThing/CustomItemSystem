@@ -1,0 +1,8 @@
+name: CustomItemSystem
+version: '${version}'
+main: animething.customitemsystem.Main
+api-version: '1.21'
+commands:
+  givecustomitem:
+    description: gives the player a custom coded item
+    usage: /givecustomitem <item_name>
