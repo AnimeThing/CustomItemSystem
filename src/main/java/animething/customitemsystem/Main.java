@@ -6,6 +6,7 @@ import animething.customitemsystem.BaseCustomItemCode.AbilityRegistry;
 import animething.customitemsystem.BaseCustomItemCode.CustomItemRegistry;
 import animething.customitemsystem.CustomItemCommand.GiveCustomItemCommand;
 import animething.customitemsystem.CustomItemCommand.GiveCustomItemTabCompleter;
+import animething.customitemsystem.EmpericalItemCode.TridentOfPower.TridentOfPower;
 import animething.customitemsystem.TemplateItems.ExampleOne.CustomItemOne;
 import animething.customitemsystem.TemplateItems.ExampleTwo.CustomItemTwo;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -18,8 +19,7 @@ public final class Main extends JavaPlugin {
         AbilityRegistry.main = this;
         CustomItemRegistry registry = new CustomItemRegistry(this);
 
-        registry.AddItemToList(new CustomItemOne(this));
-        registry.AddItemToList(new CustomItemTwo(this));
+        registry.AddItemToList(new TridentOfPower(this));
 
         getCommand("givecustomitem").setExecutor(new GiveCustomItemCommand(this, registry));
         getCommand("givecustomitem").setTabCompleter(new GiveCustomItemTabCompleter(registry));
