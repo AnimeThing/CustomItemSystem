@@ -57,7 +57,13 @@ public class AbilityListener implements Listener {
 
     @EventHandler
     public void onPlayerToggleSneak(PlayerToggleSneakEvent event) {
-        triggerAbility(event.getPlayer(), event.getPlayer().getInventory().getItemInMainHand(), ability -> ability.ShiftAbility(event));
+        ItemStack[] armorItems = event.getPlayer().getInventory().getArmorContents();
+        List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+        itemsToCheck.Add(event.getPlayer().getInventory().getItemInMainHand());
+
+        for (ItemStack item : itemToCheck) {
+            triggerAbility(event.getPlayer(), item, ability -> ability.ShiftAbility(event));
+        }
     }
 
     @EventHandler
