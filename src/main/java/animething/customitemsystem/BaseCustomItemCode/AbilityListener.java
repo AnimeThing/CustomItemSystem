@@ -61,19 +61,31 @@ public class AbilityListener implements Listener {
         List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
         itemsToCheck.Add(event.getPlayer().getInventory().getItemInMainHand());
 
-        for (ItemStack item : itemToCheck) {
+        for (ItemStack item : itemsToCheck) {
             triggerAbility(event.getPlayer(), item, ability -> ability.ShiftAbility(event));
         }
     }
 
     @EventHandler
     public void onBlockBreak(BlockBreakEvent event) {
-        triggerAbility(event.getPlayer(), event.getPlayer().getInventory().getItemInMainHand(), ability -> ability.BlockBrokenAbility(event));
+        ItemStack[] armorItems = event.getPlayer().getInventory().getArmorContents();
+        List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+        itemsToCheck.Add(event.getPlayer().getInventory().getItemInMainHand());
+
+        for (ItemStack item : itemsToCheck) {
+            triggerAbility(event.getPlayer(), item, ability -> ability.BlockBrokenAbility(event));
+        }
     }
 
     @EventHandler
     public void onBlockPlace(BlockPlaceEvent event) {
-        triggerAbility(event.getPlayer(), event.getItemInHand(), ability -> ability.BlockPlacedAbility(event));
+        ItemStack[] armorItems = event.getPlayer().getInventory().getArmorContents();
+        List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+        itemsToCheck.Add(event.getPlayer().getInventory().getItemInMainHand());
+
+        for (ItemStack item : itemsToCheck) {
+            triggerAbility(event.getPlayer(), item, ability -> ability.BlockPlacedAbility(event));
+        }
 
         if (event.getBlock().getType().toString().contains("HEAD")) {
             event.setCancelled(true);
@@ -83,34 +95,63 @@ public class AbilityListener implements Listener {
     @EventHandler
     public void onProjectileLaunch(ProjectileLaunchEvent event) {
         if (event.getEntity().getShooter() instanceof Player player) {
-            ItemStack mainHandItem = player.getInventory().getItemInMainHand();
-            triggerAbility(player, mainHandItem, ability -> ability.ProjectileLaunchAbility(event));
+            ItemStack[] armorItems = player.getInventory().getArmorContents();
+            List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+            itemsToCheck.Add(player.getInventory().getItemInMainHand());
+            
+            for (ItemStack item : itemsToCheck) {
+                triggerAbility(player, item, ability -> ability.ProjectileLaunchAbility(event));
+            }
         }
     }
 
     @EventHandler
     public void onEntityShotBow(EntityShootBowEvent event) {
         if (event.getEntity() instanceof Player player) {
-            ItemStack mainHandItem = player.getInventory().getItemInMainHand();
-            triggerAbility(player, mainHandItem, ability -> ability.BowShootAbility(event));
+            ItemStack[] armorItems = player.getInventory().getArmorContents();
+            List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+            itemsToCheck.Add(player.getInventory().getItemInMainHand());
+            
+            for (ItemStack item : itemsToCheck) {
+                triggerAbility(player, item, ability -> ability.BowShootAbility(event));
+            }
         }
     }
 
     @EventHandler
     public void onProjectileHit(ProjectileHitEvent event) {
         if (event.getEntity().getShooter() instanceof Player player) {
-            ItemStack mainHandItem = player.getInventory().getItemInMainHand();
-            triggerAbility(player, mainHandItem, ability -> ability.ProjectileLandAbility(event));
+            ItemStack[] armorItems = player.getInventory().getArmorContents();
+            List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+            itemsToCheck.Add(player.getInventory().getItemInMainHand());
+            
+            for (ItemStack item : itemsToCheck) {
+                triggerAbility(player, item, ability -> ability.ProjectileLandAbility(event));
+            }
         }
     }
 
     @EventHandler
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
+        if (!(event.getDamager() instanceof Player || event.getEntity() instanceof Player)) return;
+        
         if (event.getDamager() instanceof Player player) {
-            triggerAbility(player, player.getInventory().getItemInMainHand(), ability -> ability.OnHitAbility(event));
+            ItemStack[] armorItems = player.getInventory().getArmorContents();
+            List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+            itemsToCheck.Add(player.getInventory().getItemInMainHand());
+
+            for (ItemStack item : itemsToCheck) {
+                triggerAbility(player, item, ability -> ability.OnHitAbility(event));
+            }
         }
         if (event.getEntity() instanceof Player player) {
-            triggerAbility(player, player.getInventory().getItemInMainHand(), ability -> ability.OnHitTakenAbility(event));
+            ItemStack[] armorItems = player.getInventory().getArmorContents();
+            List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+            itemsToCheck.Add(player.getInventory().getItemInMainHand());
+
+            for (ItemStack item : itemsToCheck) {
+                triggerAbility(player, item, ability -> ability.OnHitTakenAbility(event));
+            }
         }
     }
 
@@ -121,14 +162,26 @@ public class AbilityListener implements Listener {
 
     @EventHandler
     public void onItemDropped(PlayerDropItemEvent event) {
-        triggerAbility(event.getPlayer(), event.getPlayer().getInventory().getItemInMainHand(), ability -> ability.OnDropAbility(event));
+        ItemStack[] armorItems = event.getPlayer().getInventory().getArmorContents();
+        List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+        itemsToCheck.Add(event.getPlayer().getInventory().getItemInMainHand());
+
+        for (ItemStack item : itemsToCheck) {
+            triggerAbility(event.getPlayer(), item, ability -> ability.OnDropAbility(event));
+        }
     }
 
     @EventHandler
     public void onPlayerKillPlayer(PlayerDeathEvent event) {
         Player killer = event.getEntity().getKiller();
         if (killer != null) {
-            triggerAbility(killer, killer.getInventory().getItemInMainHand(), ability -> ability.OnKillAbility(event));
+            ItemStack[] armorItems = event.getEntity().getKiller().getInventory().getArmorContents();
+            List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+            itemsToCheck.Add(event.getEntity().getKiller().getInventory().getItemInMainHand());
+
+            for (ItemStack item : itemsToCheck) {
+                triggerAbility(event.getPlayer(), item, ability -> ability.OnKillAbility(event));
+            }
         }
     }
 
@@ -137,7 +190,13 @@ public class AbilityListener implements Listener {
             @Override
             public void run() {
                 Bukkit.getOnlinePlayers().forEach(player -> {
-                    triggerAbility(player, player.getInventory().getItemInMainHand(), ability -> ability.Passive(player));
+                    ItemStack[] armorItems = event.getEntity().getKiller().getInventory().getArmorContents();
+                    List<ItemStack> itemsToCheck = Arrays.asList(armorItems);
+                    itemsToCheck.Add(event.getEntity().getKiller().getInventory().getItemInMainHand());
+
+                    for (ItemStack item : itemsToCheck) {
+                        triggerAbility(event.getPlayer(), item, ability -> ability.Passive(event));
+                    }
                 });
             }
         }.runTaskTimer(_main, 0L, 1L);
