@@ -74,7 +74,7 @@ public class CreateItem {
         item.setItemMeta(itemMeta);
     }
 
-    private void CreateAbilityLore(ItemStack item, CustomItem customItem) {
+    public void CreateAbilityLore(ItemStack item, CustomItem customItem) {
         if (item == null || customItem == null) return;
 
         ItemMeta meta = item.getItemMeta();
@@ -124,6 +124,56 @@ public class CreateItem {
         item.setItemMeta(meta);
     }
 
+    public ItemStack RecreateItemDescription(ItemStack item, List<Ability> abilities, String firstLoreColor, String secondLoreColor) {
+        if (item == null || abilities == null) return item;
+
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return item;
+
+        List<Component> lore = new ArrayList<>();
+
+        TextColor firstColor = safeTextColor(firstLoreColor);
+        TextColor secondColor = safeTextColor(secondLoreColor);
+        boolean gradient = firstColor != null && secondColor != null && !firstColor.equals(secondColor);
+
+        for (Ability ability : abilities) {
+            if (ability == null || !ability.shouldShowDescription()) continue;
+
+            String abilityName = ability.getAbilityName();
+            String abilityType = abilityTypeStringHashMap.getOrDefault(ability.getAbilityType(), "[Unknown]");
+            Component titleText;
+
+            if (gradient) {
+                Component gradientTitle = CreateGradient(abilityName + ": ", firstLoreColor, secondLoreColor)
+                        .decorate(TextDecoration.BOLD);
+                titleText = gradientTitle.append(
+                        Component.text(abilityType, NamedTextColor.WHITE).decorate(TextDecoration.BOLD)
+                );
+            } else if (firstColor != null) {
+                titleText = Component.text(abilityName + ": ", firstColor)
+                        .decorate(TextDecoration.BOLD)
+                        .append(Component.text(abilityType).color(NamedTextColor.WHITE).decorate(TextDecoration.BOLD));
+            } else {
+                titleText = Component.text(abilityName + ": ", NamedTextColor.GRAY)
+                        .decorate(TextDecoration.BOLD)
+                        .append(Component.text(abilityType).color(NamedTextColor.WHITE).decorate(TextDecoration.BOLD));
+            }
+
+            lore.add(titleText);
+
+            List<String> descriptionLines = SeparateIntoLines(ability.getAbilityDescription());
+            for (String line : descriptionLines) {
+                lore.add(Component.text(line).color(TextColor.color(0x626262)));
+            }
+        }
+
+        meta.lore(lore);
+        item.setItemMeta(meta);
+
+        return item;
+    }
+
+
     private TextColor safeTextColor(String hex) {
         try {
             return TextColor.fromHexString(hex);
@@ -168,6 +218,18 @@ public class CreateItem {
 
     private void CreateAttributes(ItemStack item, CustomItem customItem) {
         //attributes are going through a re-work, until then attributes won't be added to custom items :D
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return;
+
+        for (AttributeInstance  attributeInstance : customItem.getAttributes()) {
+            try {
+                meta.addAttributeModifier(attributeInstance.attribute(), attributeInstance.attributeModifier());
+            } catch (IllegalArgumentException e) {
+                Bukkit.getLogger().warning("Could not apply modifier: " + e.getMessage());
+            }
+        }
+
+        item.setItemMeta(meta);
     }
 
     private void CreateSkullTexture(ItemStack item, CustomItem customItem) {

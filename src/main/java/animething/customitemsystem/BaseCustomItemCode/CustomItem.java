@@ -2,6 +2,7 @@ package animething.customitemsystem.BaseCustomItemCode;
 
 import animething.customitemsystem.Main;
 import org.bukkit.Material;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.enchantments.Enchantment;
 
@@ -14,7 +15,7 @@ public abstract class CustomItem {
     private final int _cooldownDuration;
     private final List<EnchantmentInstance> _enchantments = new ArrayList<>();
     private final List<Ability> _abilityList = new ArrayList<>();
-    private final List<AttributeModifier> _attributes = new ArrayList<>();
+    private final List<AttributeInstance> _attributes = new ArrayList<>();
     private final String _firstLoreColor;
     private final Rarity _rarity;
     private String _secondLoreColor = "";
@@ -37,8 +38,8 @@ public abstract class CustomItem {
     public Rarity getRarity() { return _rarity; }
     public List<Ability> getAbilityList () { return _abilityList; }
     public Ability getAbility (int abilityItemIndex) { return _abilityList.get(abilityItemIndex); }
-    public List<AttributeModifier> getAttributes () { return _attributes; }
-    public AttributeModifier getAttribute (int attributeIndex) { return _attributes.get(attributeIndex); }
+    public List<AttributeInstance> getAttributes () { return _attributes; }
+    public AttributeInstance getAttribute (int attributeIndex) { return _attributes.get(attributeIndex); }
     public List<EnchantmentInstance> getEnchantments() { return _enchantments; }
     public int getCooldownDuration () { return _cooldownDuration; }
     public String getFirstLoreColor () { return _firstLoreColor; }
@@ -48,7 +49,7 @@ public abstract class CustomItem {
 
     //adders
     public void AddAbility(Ability ability) { _abilityList.add(ability); }
-    public void AddAttributeModifier(AttributeModifier attributeModifier) { _attributes.add(attributeModifier); }
+    public void AddAttributeModifier(Attribute attribute, AttributeModifier attributeModifier) { _attributes.add(new AttributeInstance(attribute, attributeModifier)); }
     public void AddEnchantment(Enchantment enchantment, int level) { _enchantments.add(new EnchantmentInstance(enchantment, level)); }
 
     //setters

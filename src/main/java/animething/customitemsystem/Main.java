@@ -6,20 +6,38 @@ import animething.customitemsystem.BaseCustomItemCode.AbilityRegistry;
 import animething.customitemsystem.BaseCustomItemCode.CustomItemRegistry;
 import animething.customitemsystem.CustomItemCommand.GiveCustomItemCommand;
 import animething.customitemsystem.CustomItemCommand.GiveCustomItemTabCompleter;
-import animething.customitemsystem.EmpericalItemCode.TridentOfPower.TridentOfPower;
-import animething.customitemsystem.TemplateItems.ExampleOne.CustomItemOne;
+import animething.customitemsystem.EmpericalSeasonSeven.AxeOfTheGodsCode.AxeOfTheGods;
+import animething.customitemsystem.EmpericalSeasonSeven.GemstonePickaxeCode.GemstoneItem.AmberGemstone;
+import animething.customitemsystem.EmpericalSeasonSeven.GemstonePickaxeCode.GemstoneItem.JadeGemstone;
+import animething.customitemsystem.EmpericalSeasonSeven.GemstonePickaxeCode.GemstoneItem.RubyGemstone;
+import animething.customitemsystem.EmpericalSeasonSeven.GemstonePickaxeCode.GemstoneItem.TopazGemstone;
+import animething.customitemsystem.EmpericalSeasonSeven.GemstonePickaxeCode.GemstonePickaxe;
+import animething.customitemsystem.EmpericalSeasonSeven.LifeStealBladeCode.LifeStealBlade;
+import animething.customitemsystem.EmpericalSeasonSeven.SoulCrossbowCode.SoulCrossbow;
+import animething.customitemsystem.EmpericalSeasonSeven.TridentOfPowerCode.TridentOfPower;
 import animething.customitemsystem.TemplateItems.ExampleTwo.CustomItemTwo;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.Bukkit;
+import org.bukkit.plugin.java.JavaPlugin;
 
 public final class Main extends JavaPlugin {
+
+    public CustomItemRegistry registry;
 
     @Override
     public void onEnable() {
         AbilityRegistry.main = this;
-        CustomItemRegistry registry = new CustomItemRegistry(this);
+        registry = new CustomItemRegistry(this);
 
         registry.AddItemToList(new TridentOfPower(this));
+        registry.AddItemToList(new SoulCrossbow(this));
+        registry.AddItemToList(new LifeStealBlade(this, registry));
+        registry.AddItemToList(new AxeOfTheGods(this));
+        registry.AddItemToList(new GemstonePickaxe(this));
+        registry.AddItemToList(new RubyGemstone(this));
+        registry.AddItemToList(new JadeGemstone(this));
+        registry.AddItemToList(new AmberGemstone(this));
+        registry.AddItemToList(new TopazGemstone(this));
+        registry.AddItemToList(new CustomItemTwo(this));
 
         getCommand("givecustomitem").setExecutor(new GiveCustomItemCommand(this, registry));
         getCommand("givecustomitem").setTabCompleter(new GiveCustomItemTabCompleter(registry));

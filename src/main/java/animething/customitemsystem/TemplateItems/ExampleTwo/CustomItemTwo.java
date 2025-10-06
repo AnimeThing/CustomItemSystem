@@ -2,7 +2,6 @@ package animething.customitemsystem.TemplateItems.ExampleTwo;
 
 import animething.customitemsystem.BaseCustomItemCode.CustomItem;
 import animething.customitemsystem.BaseCustomItemCode.Rarity;
-import animething.customitemsystem.TemplateItems.ExampleAbility;
 import animething.customitemsystem.TemplateItems.ExampleAbility2;
 import animething.customitemsystem.Main;
 import org.bukkit.Material;
@@ -11,7 +10,7 @@ public class CustomItemTwo extends CustomItem {
     public CustomItemTwo(Main main) {
         super(
                 "Test Item Two",
-                Material.NETHERITE_AXE,
+                Material.NETHERITE_HELMET,
                 Rarity.Epic,
                 25,
                 "#4a947a",
@@ -21,7 +20,6 @@ public class CustomItemTwo extends CustomItem {
 
         SetSecondColour("#94032C");
 
-        AddAbility(new ExampleAbility());
         AddAbility(new ExampleAbility2());
     }
 }
