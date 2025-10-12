@@ -17,6 +17,9 @@ import org.bukkit.Material;
 import org.bukkit.craftbukkit.CraftServer;
 import org.bukkit.craftbukkit.CraftWorld;
 import org.bukkit.entity.*;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -201,5 +204,17 @@ public class AxeThrowAbility extends Ability {
                 return start + (end - start) * fraction;
             }
         }.runTaskTimer(_main, 0L, 1L);
+    }
+
+    @EventHandler
+    public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
+        Entity entity = event.getDamager();
+        boolean explosion = event.getCause() == EntityDamageEvent.DamageCause.ENTITY_EXPLOSION ||
+                event.getCause() == EntityDamageEvent.DamageCause.BLOCK_EXPLOSION;
+        event.getEntity().sendMessage(entity.name());
+
+        if (entity instanceof Player && explosion) {
+            event.setCancelled(true);
+        }
     }
 }

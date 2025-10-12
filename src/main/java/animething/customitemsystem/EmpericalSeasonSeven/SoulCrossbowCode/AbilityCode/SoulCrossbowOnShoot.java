@@ -1,5 +1,8 @@
 package animething.customitemsystem.EmpericalSeasonSeven.SoulCrossbowCode.AbilityCode;
 
+import animething.customitemsystem.BaseCustomItemCode.Ability;
+import animething.customitemsystem.BaseCustomItemCode.AbilityType;
+import animething.customitemsystem.Main;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -17,13 +20,11 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
-import animething.customitemsystem.BaseCustomItemCode.Ability;
-import animething.customitemsystem.BaseCustomItemCode.AbilityType;
-import animething.customitemsystem.Main;
 
 import java.util.Random;
 import java.util.UUID;
@@ -200,15 +201,14 @@ public class SoulCrossbowOnShoot extends Ability implements Listener {
     }
 
     @EventHandler
-    public void onEntityDamage(EntityDamageEvent event) {
-        Entity entity = event.getDamageSource().getCausingEntity();
+    public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
+        Entity entity = event.getDamager();
+        boolean explosion = event.getCause() == EntityDamageEvent.DamageCause.ENTITY_EXPLOSION ||
+                event.getCause() == EntityDamageEvent.DamageCause.BLOCK_EXPLOSION;
+        event.getEntity().sendMessage(entity.name());
 
-        if (entity == null) return;
-
-        if (entity instanceof Arrow) return;
-
-        if (!entity.getName().equals("a")) return;
-
-        event.setCancelled(true);
+        if (entity instanceof Player && explosion) {
+            event.setCancelled(true);
+        }
     }
 }

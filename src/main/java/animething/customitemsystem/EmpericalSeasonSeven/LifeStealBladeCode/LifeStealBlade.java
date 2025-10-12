@@ -4,8 +4,6 @@ import animething.customitemsystem.BaseCustomItemCode.CustomItem;
 import animething.customitemsystem.BaseCustomItemCode.CustomItemRegistry;
 import animething.customitemsystem.BaseCustomItemCode.Rarity;
 import animething.customitemsystem.EmpericalSeasonSeven.LifeStealBladeCode.AbilityCode.LifeStealAreaOfEffectAbility;
-import animething.customitemsystem.EmpericalSeasonSeven.LifeStealBladeCode.AbilityCode.LifeStealKillAbility;
-import animething.customitemsystem.EmpericalSeasonSeven.LifeStealBladeCode.AbilityCode.LifeStealPassiveInInventory;
 import animething.customitemsystem.Main;
 import org.bukkit.Material;
 
@@ -21,8 +19,8 @@ public class LifeStealBlade extends CustomItem {
                 1
         );
 
-        AddAbility(new LifeStealKillAbility(_main));
         AddAbility(new LifeStealAreaOfEffectAbility(_main));
-        AddAbility(new LifeStealPassiveInInventory(_main, _registry));
+        //AddAbility(new LifeStealPassiveInInventory(_main, _registry));
+        //AddAbility(new LifeStealKillAbility(_main));
     }
 }

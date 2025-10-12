@@ -167,6 +167,8 @@ public class AbilityListener implements Listener {
 
     @EventHandler
     public void onPlayerJump(PlayerJumpEvent event) {
+        if (!event.getPlayer().isSneaking()) return;
+
         ItemStack[] armorItems = event.getPlayer().getInventory().getArmorContents();
         List<ItemStack> itemsToCheck = new ArrayList<>(Arrays.asList(armorItems));
         itemsToCheck.add(event.getPlayer().getInventory().getItemInMainHand());
@@ -190,16 +192,19 @@ public class AbilityListener implements Listener {
     @EventHandler
     public void onPlayerKillPlayer(PlayerDeathEvent event) {
         Player killer = event.getEntity().getKiller();
-        if (killer != null) {
-            ItemStack[] armorItems = event.getEntity().getKiller().getInventory().getArmorContents();
-            List<ItemStack> itemsToCheck = new ArrayList<>(Arrays.asList(armorItems));
-            itemsToCheck.add(event.getPlayer().getInventory().getItemInMainHand());
+        if (killer == null) return;
 
-            for (ItemStack item : itemsToCheck) {
-                triggerAbility(event.getPlayer(), item, ability -> ability.OnKillAbility(event));
-            }
+        // killer’s items only
+        ItemStack[] armorItems = killer.getInventory().getArmorContents();
+        List<ItemStack> itemsToCheck = new ArrayList<>(Arrays.asList(armorItems));
+        itemsToCheck.add(killer.getInventory().getItemInMainHand());
+
+        for (ItemStack item : itemsToCheck) {
+            if (item == null) continue;
+            triggerAbility(killer, item, ability -> ability.OnKillAbility(event));
         }
     }
+
 
     public void handlePassive() {
         new BukkitRunnable() {

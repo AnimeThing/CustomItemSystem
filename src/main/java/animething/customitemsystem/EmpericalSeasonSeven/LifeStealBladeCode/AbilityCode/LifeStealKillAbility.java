@@ -8,7 +8,7 @@ public class LifeStealKillAbility extends Ability {
 
     private final Main main;
 
-    public static int kills = 0;
+    public static float kills = 0;
 
     public LifeStealKillAbility(Main main) {
         super(
@@ -26,9 +26,11 @@ public class LifeStealKillAbility extends Ability {
     @Override
     public boolean OnKillAbility(PlayerDeathEvent event) {
 
-        kills++;
+        kills += 0.5F;
 
         if (kills > 5) kills = 10;
+
+        event.getDamageSource().getCausingEntity().sendMessage(String.valueOf(kills));
 
         return true;
     }

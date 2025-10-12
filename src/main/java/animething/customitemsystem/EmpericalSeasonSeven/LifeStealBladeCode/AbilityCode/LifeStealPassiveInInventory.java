@@ -6,6 +6,7 @@ import animething.customitemsystem.BaseCustomItemCode.CustomItem;
 import animething.customitemsystem.BaseCustomItemCode.CustomItemRegistry;
 import animething.customitemsystem.EmpericalSeasonSeven.LifeStealBladeCode.LifeStealBlade;
 import animething.customitemsystem.Main;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -19,7 +20,7 @@ public class LifeStealPassiveInInventory extends Ability {
 
     public LifeStealPassiveInInventory(Main _main, CustomItemRegistry _customItemRegistry) {
         super(
-                "Kill Ability",
+                "Passive In Inventory",
                 AbilityType.PassiveInInventory,
                 false,
                 false,
@@ -37,26 +38,24 @@ public class LifeStealPassiveInInventory extends Ability {
         boolean hasLifeStealBlade = false;
 
         for (ItemStack item : items) {
-            if (hasLifeStealBlade) break;
-
+            if (item == null || item.getType() == Material.AIR) continue;
             CustomItem customItem = getCustomItem(item);
-
-            if (item == null) continue;
-
-            if (customItem instanceof LifeStealBlade) hasLifeStealBlade = true;
+            if (customItem instanceof LifeStealBlade) { hasLifeStealBlade = true; break; }
         }
 
-        double playerHealth =  20 + ( hasLifeStealBlade ? (LifeStealKillAbility.kills) : 0);
+        // Per-player kills (1 heart == 2 health). cap already enforced in getKills()
+        float kills = LifeStealKillAbility.kills;
+        double playerMaxHealth = 20.0 + (kills);
 
         AttributeInstance healthAttribute = player.getAttribute(Attribute.GENERIC_MAX_HEALTH);
-
         if (healthAttribute == null) return true;
 
-        healthAttribute.setBaseValue(playerHealth);
+        healthAttribute.setBaseValue(playerMaxHealth);
         player.setHealth(Math.min(player.getHealth(), healthAttribute.getBaseValue()));
 
         return true;
     }
+
 
     private CustomItem getCustomItem(ItemStack item) {
         if (item == null || item.getItemMeta() == null) return null;

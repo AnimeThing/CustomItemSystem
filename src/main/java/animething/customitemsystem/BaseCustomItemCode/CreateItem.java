@@ -92,6 +92,8 @@ public class CreateItem {
         for (Ability ability : customItem.getAbilityList()) {
             if (ability == null || !ability.shouldShowDescription()) continue;
 
+            lore.add(Component.text(" "));
+
             String abilityName = ability.getAbilityName();
             String abilityType = abilityTypeStringHashMap.getOrDefault(ability.getAbilityType(), "[Unknown]");
             Component titleText;
