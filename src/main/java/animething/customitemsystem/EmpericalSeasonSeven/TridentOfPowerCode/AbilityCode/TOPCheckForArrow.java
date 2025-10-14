@@ -9,14 +9,14 @@ public class TOPCheckForArrow extends Ability {
 
     private final Main _main;
 
+    //https://bukkit.org/threads/bow-without-arrows.167944/ check this link for fake arrow implementation
     public TOPCheckForArrow(Main _main) {
         super(
-                "Power Of The Sea",
+                "ARROW CHECK",
                 AbilityType.Passive,
                 false,
                 false,
-                "When the trident is in Travel Mode, amd player is in water, every 5 seconds they gain 1 energy. If they are in combat mode, they gain strength II and speed II."
-                        + "The effects stop getting applied when they reach 0 energy",
+                "Checking for arrow",
                 true
         );
 
@@ -26,7 +26,19 @@ public class TOPCheckForArrow extends Ability {
     @Override
     public boolean Passive(Player player) {
 
-        //17
+        ItemStack[] items = player.getInventory().contents();
+
+        boolean hasArrow = false;        
+        for (ItemStack item : items) {
+            if (item.getType() == Material.ARROW) {
+                hasArrow = true;
+                break;
+            }
+        }
+
+        if (!hasArrow) {
+            //fake arrow code here
+        }
 
         return true;
     }
