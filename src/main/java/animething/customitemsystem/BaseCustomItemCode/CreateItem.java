@@ -47,6 +47,30 @@ public class CreateItem {
         abilityTypeStringHashMap.put(AbilityType.OnKill, "[On Kill]");
     }
 
+    private String GetEnchantmentName(Enchantment enchantment) {
+        if (enchantment == Enchantment.BINDING_CURSE) {
+            return "Curse of Binding";
+        } else if (enchantment == Enchantment.VANISHING_CURSE) {
+            return "Curse of Vanishing";
+        }
+
+        String name = enchantment.name();
+        name.replace("_", " ");
+        name.toLowerCase();
+        return ToTitleCase(name);
+    }
+
+    private String ToTitleCase(String givenString) {
+        String[] words = givenString.split(" ");
+        StringBuffer sb = new StringBuffer();
+
+        for (String word in words) {
+            sb.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1)).append(" ");
+        }
+
+        return sb.toString().trim();
+    }
+
     public ItemStack CreateCustomItem(CustomItem customItem) {
 
         ItemStack item = new ItemStack(customItem.getItemMaterial());
@@ -215,6 +239,8 @@ public class CreateItem {
             meta.addEnchant(enchantmentInstance.enchantment, enchantmentInstance.level, true);
         }
 
+        meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+
         item.setItemMeta(meta);
     }
 
@@ -245,6 +271,20 @@ public class CreateItem {
         meta.setPlayerProfile(profile);
 
         item.setItemMeta(meta);
+    }
+
+    private void CreateItemEnchantmentLore(ItemStack item, CustomItem customItem) {
+        ItemMeta meta = item.getItemMeta();
+        
+        Map<Enchantment, Integer> enchants = meta.getEnchants();
+        Set<Enchantment> keys = enchants.keySet();
+
+        lore.add(Component.text(" "));
+        TextColor firstColor = safeTextColor(firstLoreColor);
+
+        for (Enchantment enchant : keys) {
+            
+        }
     }
 
     private Component CreateGradient(String text, String startHex, String endHex) {
