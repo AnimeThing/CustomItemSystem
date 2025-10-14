@@ -49,5 +49,7 @@ public class TridentOfPower extends CustomItem {
 
         AddAttributeModifier(Attribute.GENERIC_ATTACK_DAMAGE, attackDamageModifier);
         AddAttributeModifier(Attribute.GENERIC_ATTACK_SPEED, attackSpeedModifier);
+
+        AddEnchantment(Enchantment.INFINITY, 1);
     }
 }
