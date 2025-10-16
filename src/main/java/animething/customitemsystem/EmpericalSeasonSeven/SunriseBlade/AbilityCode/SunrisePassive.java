@@ -15,7 +15,7 @@ public class SunrisePassive extends Ability {
                 AbilityType.Passive,
                 false,
                 false,
-                "During the day, the player get's saturation 1",
+                "During the day, the player get's strength 1",
                 true
         );
     }
@@ -25,7 +25,7 @@ public class SunrisePassive extends Ability {
         World world = player.getWorld();
 
         if (world.isDayTime()) {
-            player.addPotionEffect(new PotionEffect(PotionEffectType.SATURATION, 20, 0, false, false, false));
+            player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 20, 0, false, false, false));
         }
 
         return true;

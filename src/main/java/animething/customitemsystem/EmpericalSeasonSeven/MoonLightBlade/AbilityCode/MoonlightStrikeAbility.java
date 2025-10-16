@@ -8,13 +8,13 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.function.BiConsumer;
 
 public class MoonlightStrikeAbility extends Ability {
@@ -191,7 +191,35 @@ public class MoonlightStrikeAbility extends Ability {
                         target.damage(0.01, player);
 
                         if (!target.isDead()) { // make sure they didn't die from the ping
-                            target.setHealth(Math.max(0.0, target.getHealth() - 2.0));
+                            target.setHealth(Math.max(0.0, target.getHealth() - 1.0));
+
+                            if (target instanceof Player player) {
+                                ItemStack[] armor = player.getInventory().getArmorContents();
+                                Random random = new Random();
+
+                                for (int j = 0; j < armor.length; j++) {
+                                    ItemStack item = armor[j];
+                                    if (item != null && item.getType().getMaxDurability() > 0) {
+                                        // Random durability loss between 3 and 6
+                                        int damage = 3 + random.nextInt(4);
+
+                                        ItemMeta meta = item.getItemMeta();
+                                        if (meta instanceof Damageable damageable) {
+                                            int newDamage = damageable.getDamage() + damage;
+                                            if (newDamage >= item.getType().getMaxDurability()) {
+                                                // Break the item
+                                                armor[j] = null;
+                                            } else {
+                                                damageable.setDamage(newDamage);
+                                                item.setItemMeta((ItemMeta) damageable);
+                                                armor[j] = item;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                player.getInventory().setArmorContents(armor);
+                            }
 
                             // Small knockback
                             Vector knock = target.getLocation().toVector()
