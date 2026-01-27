@@ -1,5 +1,8 @@
 package animething.customitemsystem.EmpericalSeasonSeven.LifeStealBladeCode.AbilityCode;
 
+import animething.customitemsystem.BaseCustomItemCode.Ability;
+import animething.customitemsystem.BaseCustomItemCode.AbilityType;
+import animething.customitemsystem.Main;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -7,14 +10,9 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.joml.Math;
-import animething.customitemsystem.BaseCustomItemCode.Ability;
-import animething.customitemsystem.BaseCustomItemCode.AbilityType;
-import animething.customitemsystem.Main;
 
 import java.util.Collection;
 import java.util.Random;
@@ -24,7 +22,7 @@ public class LifeStealAreaOfEffectAbility extends Ability {
 
     public LifeStealAreaOfEffectAbility(Main _main) {
         super(
-                "Life Steal AOE Effect",
+                "<AOE Ability>",
                 AbilityType.ShiftLeftClick,
                 true,
                 true,
@@ -74,17 +72,12 @@ public class LifeStealAreaOfEffectAbility extends Ability {
                 for (Entity entity : entities) {
                     if (entity instanceof Player player) {
                         if (user == player) continue;
-                        double victimHealth = player.getHealth();
-                        victimHealth -= 2f;
-                        if (victimHealth <= 0) {
-                            player.damage(1000, user);
-                        } else {
-                            player.setHealth(victimHealth);
-                            player.damage(0.01f, user);
-                            player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 25, 0));
-                        }
-
                         SpawnParticleCircleShape(player.getLocation().add(new Vector(0, 0.2, 0)), Color.RED, Color.BLACK, 1.5, .2);
+
+                        double victimHealth = player.getHealth();
+                        victimHealth--;
+                        if (victimHealth < 0) victimHealth = 0;
+                        player.setHealth(victimHealth);
 
                         double userHealth = user.getHealth();
                         userHealth += 2;

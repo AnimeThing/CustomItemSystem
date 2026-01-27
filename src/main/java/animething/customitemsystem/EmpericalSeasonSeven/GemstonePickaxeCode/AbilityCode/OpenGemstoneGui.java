@@ -186,7 +186,7 @@ public class OpenGemstoneGui extends Ability implements Listener {
             return;
         }
 
-        player.playSound(player.getLocation(), Sound.BLOCK_ENCHANTMENT_TABLE_USE, 1.0f, 1.0f);
+        player.playSound(player.getLocation(), Sound.BLOCK_CHEST_CLOSE, 1.0f, 1.0f);
 
         try {
             File dir = new File(_main.getDataFolder(), "GemstonePickaxeStorage");

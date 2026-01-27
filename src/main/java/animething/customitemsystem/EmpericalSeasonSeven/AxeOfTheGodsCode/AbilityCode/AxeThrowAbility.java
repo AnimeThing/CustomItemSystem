@@ -18,6 +18,7 @@ import org.bukkit.craftbukkit.CraftServer;
 import org.bukkit.craftbukkit.CraftWorld;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -33,7 +34,7 @@ import org.slf4j.LoggerFactory;
 import java.util.UUID;
 import java.util.logging.Level;
 
-public class AxeThrowAbility extends Ability {
+public class AxeThrowAbility extends Ability implements Listener {
 
     private static final Logger log = LoggerFactory.getLogger(AxeThrowAbility.class);
     private final Main _main;
@@ -49,6 +50,8 @@ public class AxeThrowAbility extends Ability {
         );
 
         this._main = _main;
+
+        Bukkit.getPluginManager().registerEvents(this, _main);
     }
 
     @Override
@@ -150,14 +153,14 @@ public class AxeThrowAbility extends Ability {
 
                 event.getPlayer().getWorld().createExplosion(Bukkit.getPlayer("a"), location, 3f, false, true);
 
-                float damage = 13f;
+                float damage = 15f;
                 for (Entity entity : event.getPlayer().getWorld().getEntities()) {
                     if (entity instanceof LivingEntity livingEntity) {
                         double distance = livingEntity.getLocation().distance(location);
 
-                        if (distance > 6) continue;
+                        if (distance > 9) continue;
 
-                        double playerDamage = (1 - (distance / 6)) * damage;
+                        double playerDamage = (1 - (distance / 9)) * damage;
                         double newHealth = livingEntity.getHealth() - playerDamage;
                         if (newHealth < 0) newHealth = 0.5;
 
@@ -213,7 +216,7 @@ public class AxeThrowAbility extends Ability {
                 event.getCause() == EntityDamageEvent.DamageCause.BLOCK_EXPLOSION;
         event.getEntity().sendMessage(entity.name());
 
-        if (entity instanceof Player && explosion) {
+        if (explosion) {
             event.setCancelled(true);
         }
     }

@@ -1,14 +1,14 @@
 package animething.customitemsystem.EmpericalSeasonSeven.LifeStealBladeCode;
 
 import animething.customitemsystem.BaseCustomItemCode.CustomItem;
-import animething.customitemsystem.BaseCustomItemCode.CustomItemRegistry;
 import animething.customitemsystem.BaseCustomItemCode.Rarity;
 import animething.customitemsystem.EmpericalSeasonSeven.LifeStealBladeCode.AbilityCode.LifeStealAreaOfEffectAbility;
+import animething.customitemsystem.EmpericalSeasonSeven.LifeStealBladeCode.AbilityCode.LifeStealOnHitAbility;
 import animething.customitemsystem.Main;
 import org.bukkit.Material;
 
 public class LifeStealBlade extends CustomItem {
-    public LifeStealBlade(Main _main, CustomItemRegistry _registry) {
+    public LifeStealBlade(Main _main) {
         super(
                 "Life Steal Blade",
                 Material.NETHERITE_SWORD,
@@ -20,7 +20,6 @@ public class LifeStealBlade extends CustomItem {
         );
 
         AddAbility(new LifeStealAreaOfEffectAbility(_main));
-        //AddAbility(new LifeStealPassiveInInventory(_main, _registry));
-        //AddAbility(new LifeStealKillAbility(_main));
+        AddAbility(new LifeStealOnHitAbility(_main));
     }
 }

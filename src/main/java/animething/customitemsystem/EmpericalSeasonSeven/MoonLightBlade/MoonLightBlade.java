@@ -13,7 +13,7 @@ public class MoonLightBlade extends CustomItem {
                 "Moonlight Blade",
                 Material.NETHERITE_SWORD,
                 Rarity.Mythic,
-                5,
+                25,
                 "#b78aff",
                 main,
                 8

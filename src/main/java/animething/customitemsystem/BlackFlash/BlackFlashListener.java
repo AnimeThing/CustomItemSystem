@@ -20,11 +20,11 @@ public class BlackFlashListener implements Listener {
         Entity victim = e.getEntity();
 
         // 1 in 100 chance
-        boolean doesTripleDamage = random.nextInt(100) == 0;
+        boolean doesTripleDamage = random.nextInt(1000) == 0;
 
         if (doesTripleDamage) {
             // Triple the damage
-            e.setDamage(e.getDamage() * 3);
+            e.setDamage(e.getDamage() * 2);
 
             // Create the Black Flash effect around the damager
             CreateAmbientAroundEntity(damager, Color.fromRGB(10, 10, 10), 50);

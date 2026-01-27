@@ -11,9 +11,9 @@ public class SunriseBlade extends CustomItem {
     public SunriseBlade(Main main) {
         super(
                 "Sunrise Blade",
-                Material.NETHERITE_SWORD,
+                Material.DIAMOND_SWORD,
                 Rarity.Mythic,
-                5,
+                25,
                 "#f9ff8a",
                 main,
                 8

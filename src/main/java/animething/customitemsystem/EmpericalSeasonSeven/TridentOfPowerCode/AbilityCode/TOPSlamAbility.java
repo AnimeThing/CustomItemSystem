@@ -51,23 +51,24 @@ public class TOPSlamAbility extends Ability {
 
         double launchForce = 20;
         Vector launchDirection = new Vector(player.getVelocity().getX(), launchForce, player.getVelocity().getZ());
+        Location startLocation = player.getLocation().clone(); // Record starting position
 
-        Location location = player.getLocation();
         double lightningSpawnRadius = 6.0;
 
+        // ⚡ Lightning after delay
         new BukkitRunnable() {
-
-        @Override
+            @Override
             public void run() {
                 for (int i = 0; i < 5; i++) {
                     double offsetX = (Math.random() * (lightningSpawnRadius * 2)) - lightningSpawnRadius;
                     double offsetZ = (Math.random() * (lightningSpawnRadius * 2)) - lightningSpawnRadius;
-                    Location strikeLocation = location.clone().add(offsetX, 0, offsetZ);
+                    Location strikeLocation = startLocation.clone().add(offsetX, 0, offsetZ);
                     player.getWorld().strikeLightning(strikeLocation);
                 }
-        }
+            }
         }.runTaskLater(_main, 15L);
 
+        // 🌀 Initial upward launch
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -75,61 +76,38 @@ public class TOPSlamAbility extends Ability {
             }
         }.runTaskLater(_main, 1L);
 
+        // 🌪 Begin slam logic after small delay
         new BukkitRunnable() {
             @Override
             public void run() {
+
+                player.setInvulnerable(true); // 🛡 Make player immortal
+
                 new BukkitRunnable() {
                     @Override
                     public void run() {
-                        if (!player.isOnline() || player.isOnGround()) {
-                            player.setGliding(false);
+                        // Cancel conditions
+                        if (!player.isOnline()
+                                || player.isOnGround()
+                                || !TOPToggleMode.mode.get(player.getUniqueId())) {
 
-                            GameProfile gameProfile = new GameProfile(UUID.randomUUID(), "a");
-
-                            MinecraftServer minecraftServer = ((CraftServer) Bukkit.getServer()).getServer();
-                            ServerLevel serverWorld = ((CraftWorld) player.getWorld()).getHandle();
-                            ServerPlayer serverPlayer = new ServerPlayer(minecraftServer, serverWorld, gameProfile, ClientInformation.createDefault());
-
-                            SynchedEntityData synchedEntityData = serverPlayer.getEntityData();
-                            synchedEntityData.set(new EntityDataAccessor<>(17, EntityDataSerializers.BYTE), (byte) 127);
-
-                            if (Bukkit.getPlayer("a") == null) {
-                                Bukkit.getLogger().log(Level.SEVERE, "Player a is null");
-                            }
-
-                            player.getWorld().createExplosion(Bukkit.getPlayer("a"), player.getLocation(), 4f, false, true);
-
-                            float damage = 9.5f;
-                            for (Entity entity : player.getWorld().getEntities()) {
-                                LivingEntity livingEntity;
-
-                                if (entity instanceof LivingEntity) {
-                                    livingEntity = (LivingEntity) entity;
-
-                                    if (livingEntity.getUniqueId().equals(player.getUniqueId())) continue;
-
-                                    double distance = livingEntity.getLocation().distance(player.getLocation());
-
-                                    if (distance > 6) continue;
-
-                                    double playerDamage = (1 - (distance / 6)) * damage;
-                                    double newHealth = livingEntity.getHealth() - playerDamage;
-                                    if (newHealth < 0) newHealth = 0.5;
-
-                                    livingEntity.setHealth(newHealth);
-                                    livingEntity.damage(0.001, player);
-                                }
-                            }
-
+                            endSlam(player);
                             this.cancel();
-                        } else {
-                            player.setGliding(true);
+                            return;
                         }
 
-                        if (!TOPToggleMode.mode.get(player.getUniqueId())) {
-                            player.setGliding(false);
+                        // Distance check (20 blocks from start)
+                        double dx = player.getLocation().getX() - startLocation.getX();
+                        double dz = player.getLocation().getZ() - startLocation.getZ();
+                        if (Math.abs(dx) > 50 || Math.abs(dz) > 50) {
+                            player.sendMessage("§cSlam canceled — you moved too far!");
+                            endSlam(player);
                             this.cancel();
+                            return;
                         }
+
+                        player.setGliding(true); // Keep gliding
+
                     }
                 }.runTaskTimer(_main, 0L, 1L);
 
@@ -140,8 +118,43 @@ public class TOPSlamAbility extends Ability {
         return true;
     }
 
+    /**
+     * Ends the slam safely — removes immortality, triggers explosion & damage.
+     */
+    private void endSlam(Player player) {
+        player.setInvulnerable(false);
+        player.setGliding(false);
+
+        GameProfile gameProfile = new GameProfile(UUID.randomUUID(), "a");
+        MinecraftServer minecraftServer = ((CraftServer) Bukkit.getServer()).getServer();
+        ServerLevel serverWorld = ((CraftWorld) player.getWorld()).getHandle();
+        ServerPlayer serverPlayer = new ServerPlayer(minecraftServer, serverWorld, gameProfile, ClientInformation.createDefault());
+
+        SynchedEntityData synchedEntityData = serverPlayer.getEntityData();
+        synchedEntityData.set(new EntityDataAccessor<>(17, EntityDataSerializers.BYTE), (byte) 127);
+
+        if (Bukkit.getPlayer("a") == null) {
+            Bukkit.getLogger().log(Level.SEVERE, "Player a is null");
+        }
+
+        // 💥 Explosion
+        player.getWorld().createExplosion(Bukkit.getPlayer("a"), player.getLocation(), 4f, false, true);
+
+        // ⚔️ Damage nearby entities
+        float damage = 15.5f;
+        for (Entity entity : player.getWorld().getEntities()) {
+            if (!(entity instanceof LivingEntity livingEntity)) continue;
+            if (livingEntity.getUniqueId().equals(player.getUniqueId())) continue;
+
+            double distance = livingEntity.getLocation().distance(player.getLocation());
+            if (distance > 9) continue;
+
+            double playerDamage = (1 - (distance / 9)) * damage;
+            double newHealth = Math.max(0, livingEntity.getHealth() - playerDamage);
+
+            livingEntity.setHealth(newHealth);
+            livingEntity.damage(0.001, player);
+        }
+    }
+
 }
-
-/*
-
- */

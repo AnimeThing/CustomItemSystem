@@ -39,7 +39,7 @@ public class JungleMachetePassive extends Ability {
             if (!hasHit && DashAbility.hasDashed.getOrDefault(uuid, false)) {
                 for (Entity entity : player.getNearbyEntities(5, 5, 5)) {
                     if (entity instanceof LivingEntity livingEntity && !entity.equals(player)) {
-                        livingEntity.damage(30, player); // attribute damage source to player
+                        livingEntity.damage(20, player); // attribute damage source to player
                         hasHit = true;
                         player.getWorld().playSound(player.getLocation(), "entity.player.attack.crit", 1f, 1f);
                         CreateAmbientAroundEntity(livingEntity, Color.fromRGB(70, 143, 60), 50);

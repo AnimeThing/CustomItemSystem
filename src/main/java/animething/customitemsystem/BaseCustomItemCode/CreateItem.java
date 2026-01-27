@@ -10,6 +10,8 @@ import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
@@ -54,7 +56,7 @@ public class CreateItem {
             return "Curse of Vanishing";
         }
 
-        String name = enchantment.name();
+        String name = enchantment.displayName(1).toString();
         name.replace("_", " ");
         name.toLowerCase();
         return ToTitleCase(name);
@@ -64,7 +66,7 @@ public class CreateItem {
         String[] words = givenString.split(" ");
         StringBuffer sb = new StringBuffer();
 
-        for (String word in words) {
+        for (String word : words) {
             sb.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1)).append(" ");
         }
 
@@ -279,11 +281,14 @@ public class CreateItem {
         Map<Enchantment, Integer> enchants = meta.getEnchants();
         Set<Enchantment> keys = enchants.keySet();
 
+        List<Component> lore = meta.lore();
+
+        assert lore != null;
         lore.add(Component.text(" "));
-        TextColor firstColor = safeTextColor(firstLoreColor);
+        TextColor firstColor = safeTextColor(customItem.getFirstLoreColor());
 
         for (Enchantment enchant : keys) {
-            
+            //skip for now
         }
     }
 

@@ -161,7 +161,7 @@ public class SoulCrossbowOnShoot extends Ability implements Listener {
 
         world.createExplosion(Bukkit.getPlayer("a"), location, 4f, false, true);
 
-        float damage = 9.5f;
+        float damage = 13.5f;
         for (Entity entity : world.getEntities()) {
             LivingEntity livingEntity;
 
@@ -170,9 +170,9 @@ public class SoulCrossbowOnShoot extends Ability implements Listener {
 
                 double distance = livingEntity.getLocation().distance(location);
 
-                if (distance > 6) continue;
+                if (distance > 9) continue;
 
-                double playerDamage = (1 - (distance / 6)) * damage;
+                double playerDamage = (1 - (distance / 9)) * damage;
                 double newHealth = livingEntity.getHealth() - playerDamage;
                 if (newHealth < 0) newHealth = 0.5;
 

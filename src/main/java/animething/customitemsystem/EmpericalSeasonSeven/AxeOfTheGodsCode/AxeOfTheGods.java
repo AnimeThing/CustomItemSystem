@@ -2,6 +2,7 @@ package animething.customitemsystem.EmpericalSeasonSeven.AxeOfTheGodsCode;
 
 import animething.customitemsystem.BaseCustomItemCode.CustomItem;
 import animething.customitemsystem.BaseCustomItemCode.Rarity;
+import animething.customitemsystem.EmpericalSeasonSeven.AxeOfTheGodsCode.AbilityCode.AxeCounterAbility;
 import animething.customitemsystem.EmpericalSeasonSeven.AxeOfTheGodsCode.AbilityCode.AxeThrowAbility;
 import animething.customitemsystem.Main;
 import org.bukkit.Material;
@@ -19,5 +20,6 @@ public class AxeOfTheGods extends CustomItem {
         );
 
         AddAbility(new AxeThrowAbility(_main));
+        AddAbility(new AxeCounterAbility(_main));
     }
 }
